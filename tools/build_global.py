@@ -94,7 +94,7 @@ widgetStyle=Breeze
 ColorScheme=BrutalPop
 
 [kdeglobals][Icons]
-Theme=breeze-dark
+Theme=BrutalPopFolders
 
 [plasmarc][Theme]
 name=brutalpop

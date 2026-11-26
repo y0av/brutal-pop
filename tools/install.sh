@@ -28,3 +28,7 @@ rm -rf "$lnf" && mkdir -p "$(dirname "$lnf")" && cp -r look-and-feel/io.github.y
 python3 tools/build_cursors.py >/dev/null
 # the cursor settings page only scans ~/.icons on this system, not ~/.local/share/icons
 rm -rf "$HOME/.local/share/icons/BrutalPop" "$HOME/.icons/BrutalPop" && mkdir -p "$HOME/.icons" && cp -a cursors/BrutalPop "$HOME/.icons/"
+
+# folder icons
+python3 tools/build_icons.py >/dev/null
+rm -rf "$HOME/.local/share/icons/BrutalPopFolders" && cp -r icons/BrutalPopFolders "$HOME/.local/share/icons/"
