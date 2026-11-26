@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "yoav"
+            }
+        ],
+        "Category": "",
+        "Description": "Neo-brutalist dark pop: cream strokes, hard offset shadows, loud accents",
+        "Id": "brutalpop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Brutal Pop",
+        "Version": "0.1"
+    },
+    "X-Plasma-API": "5.0"
+}

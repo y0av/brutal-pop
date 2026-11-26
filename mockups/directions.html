@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop Theme Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Nunito:wght@400;700;800&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #0b0b0e; color: #ddd; font-family: system-ui, sans-serif; padding: 40px 16px 80px; }
+  .theme { max-width: 1120px; margin: 0 auto 72px; }
+
+  /* ---------- section header ---------- */
+  .info { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 14px; font-family: var(--font); }
+  .info h2 { margin: 0 0 4px; font-size: 26px; color: var(--text); }
+  .info p { margin: 0; color: var(--muted); max-width: 640px; font-size: 14px; line-height: 1.45; }
+  .sw { display: flex; gap: 6px; flex-shrink: 0; }
+  .sw i { width: 26px; height: 26px; border-radius: 4px; display: block; border: 1px solid #ffffff22; }
+  .cap { margin-top: 10px; font-size: 12px; color: #77737f; font-family: system-ui; }
+
+  /* ---------- desktop ---------- */
+  .desk { position: relative; height: 600px; border-radius: 10px; overflow: hidden; background: var(--wall);
+          font-family: var(--font); color: var(--text); font-size: 13px; }
+  .elev { box-shadow: var(--ox) var(--oy) var(--blur) var(--sc); }
+  .box  { background: var(--surface); border: var(--sw) solid var(--stroke); border-radius: var(--r); }
+  .sc1 { --sc: var(--a1); } .sc2 { --sc: var(--a2); } .sc3 { --sc: var(--a3); } .sc4 { --sc: var(--a4); }
+
+  /* panel (top) */
+  .panel { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 6px;
+           padding: 0 10px; background: var(--panel); border-bottom: var(--sw) solid var(--stroke); box-sizing: border-box; }
+  .launch { width: 28px; height: 28px; display: grid; place-items: center; background: var(--a1); color: var(--ink);
+            border: var(--sw) solid var(--stroke); border-radius: var(--rs); font-weight: 800; margin-right: 6px; }
+  .task { padding: 5px 11px; border-radius: var(--rs); color: var(--muted); border-bottom: 3px solid transparent; }
+  .task.on { background: var(--surface2); color: var(--text); border-bottom-color: var(--a2); }
+  .spacer { flex: 1; }
+  .tray { display: flex; gap: 8px; margin-right: 8px; }
+  .tray b { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: block; }
+  .clock { font-weight: 700; padding: 4px 10px; border: var(--sw) solid var(--stroke); border-radius: var(--rs); background: var(--surface); }
+
+  /* launcher */
+  .launcher { position: absolute; left: 12px; top: 54px; width: 330px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+  .search { background: var(--field); border: var(--sw) solid var(--stroke); border-radius: var(--rs); padding: 9px 12px; color: var(--muted); }
+  .search::before { content: "⌕  "; color: var(--a1); font-weight: 700; }
+  .lab { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: var(--rs); min-width: 0; }
+  .tile i { width: 40px; height: 40px; border-radius: var(--ri); background: var(--c); border: var(--sw) solid var(--stroke);
+            color: var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 16px; font-style: normal; box-sizing: border-box; }
+  .tile span { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tile.hot { background: var(--hot-bg); color: var(--hot-fg); outline: var(--sw) solid var(--stroke); }
+  .row { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: var(--rs); }
+  .row i { width: 22px; height: 22px; border-radius: var(--rs); background: var(--c); display: block; }
+  .row small { margin-left: auto; color: var(--muted); }
+  .lfoot { display: flex; align-items: center; gap: 8px; border-top: var(--lsw) solid var(--line); padding-top: 10px; }
+  .av { width: 26px; height: 26px; border-radius: 50%; background: var(--a3); border: var(--sw) solid var(--stroke); box-sizing: border-box; }
+  .pw { width: 26px; height: 26px; display: grid; place-items: center; border: var(--sw) solid var(--stroke); border-radius: var(--rs); background: var(--surface2); font-size: 12px; box-sizing: border-box; }
+
+  /* window */
+  .win { position: absolute; left: 380px; top: 74px; width: 600px; height: 370px; display: flex; flex-direction: column; overflow: hidden; }
+  .title { height: 34px; flex-shrink: 0; display: flex; align-items: center; padding: 0 10px; background: var(--title-bg); color: var(--title-fg);
+           border-bottom: var(--sw) solid var(--stroke); font-weight: 700; }
+  .title span { flex: 1; text-align: center; }
+  .title .ico { width: 16px; height: 16px; border-radius: 3px; background: var(--title-fg); opacity: .85; }
+  .tb { display: flex; gap: 7px; }
+  .tb b { width: 16px; height: 16px; border-radius: var(--tb-r); background: var(--c); border: var(--tbsw); box-sizing: border-box; display: block; }
+
+  /* app content: Breeze-shaped widgets with theme colours */
+  .app { flex: 1; display: flex; flex-direction: column; background: var(--app-bg); font-family: 'Noto Sans', system-ui, sans-serif; font-size: 12.5px; min-height: 0; }
+  .toolbar { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line); align-items: center; }
+  .bz { background: var(--btn); border: 1px solid var(--line); border-radius: 3px; padding: 3px 9px; color: var(--text); font-size: 12px; }
+  .bz.primary { background: var(--sel); color: var(--sel-fg); border-color: var(--sel); }
+  .crumb { flex: 1; background: var(--field); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; }
+  .crumb em { color: var(--muted); font-style: normal; }
+  .wbody { flex: 1; display: flex; min-height: 0; }
+  .places { width: 140px; border-right: 1px solid var(--line); padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; }
+  .places div { padding: 4px 8px; border-radius: 3px; }
+  .places .sel { background: var(--sel); color: var(--sel-fg); }
+  .files { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px; align-content: start; }
+  .file { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px; border-radius: 3px; }
+  .file.sel { background: var(--sel-soft); outline: 1px solid var(--sel); }
+  .fold { width: 46px; height: 34px; background: var(--c); border-radius: 4px; position: relative; margin-top: 6px; }
+  .fold::before { content: ""; position: absolute; top: -6px; left: 0; width: 20px; height: 9px; background: var(--c); border-radius: 3px 3px 0 0; filter: brightness(.8); }
+  .status { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--line); color: var(--muted); }
+
+  /* notification */
+  .notif { position: absolute; right: 16px; bottom: 16px; width: 300px; padding: 12px; display: flex; gap: 11px; box-sizing: border-box; }
+  .notif > i { width: 38px; height: 38px; flex-shrink: 0; border-radius: var(--ri); background: var(--a3); border: var(--sw) solid var(--stroke); box-sizing: border-box; display: block; }
+  .notif h4 { margin: 0 0 3px; font-size: 13.5px; }
+  .notif p { margin: 0 0 9px; color: var(--muted); font-size: 12px; }
+  .nb { display: inline-block; padding: 4px 11px; border: var(--sw) solid var(--stroke); border-radius: var(--rs); background: var(--surface2); font-size: 12px; margin-right: 5px; font-weight: 600; }
+  .nb.primary { background: var(--a3); color: var(--ink); }
+
+  /* ================= 1. Neo-brutalist pop ================= */
+  .d1 { --font: 'Space Grotesk', system-ui, sans-serif;
+        --panel: #15141a; --surface: #1f1d26; --surface2: #2a2733; --field: #15141a;
+        --text: #f4efe6; --muted: #9a95a3; --stroke: #f4efe6; --sw: 2px; --lsw: 2px; --line: #3a3644;
+        --r: 4px; --rs: 3px; --ri: 3px; --ox: 5px; --oy: 5px; --blur: 0px; --sc: #000; --ink: #15141a;
+        --a1: #ff5fa2; --a2: #ffe14d; --a3: #4ff0b8; --a4: #4dc9ff; --a5: #b18cff; --a6: #ff8a3d;
+        --hot-bg: #ffe14d; --hot-fg: #15141a; --title-bg: #4dc9ff; --title-fg: #15141a; --tb-r: 2px; --tbsw: 2px solid #15141a;
+        --app-bg: #1b1a21; --btn: #2a2733; --sel: #ff5fa2; --sel-fg: #15141a; --sel-soft: #ff5fa22e;
+        --wall: radial-gradient(circle at 80% 26%, #ff5fa2 0 95px, transparent 96px),
+                radial-gradient(circle at 10% 92%, #4ff0b8 0 130px, transparent 131px),
+                linear-gradient(135deg, transparent 0 60%, #ffe14d 60% 62%, transparent 62% 64%, #ffe14d 64% 66%, transparent 66%),
+                radial-gradient(#ffffff16 1.2px, transparent 1.4px) 0 0 / 22px 22px, #15141a; }
+
+  /* ================= 2. Gruvbox pop ================= */
+  .d2 { --font: 'IBM Plex Sans', system-ui, sans-serif;
+        --panel: #1d2021; --surface: #282828; --surface2: #3c3836; --field: #1d2021;
+        --text: #ebdbb2; --muted: #a89984; --stroke: #ebdbb2; --sw: 2px; --lsw: 2px; --line: #504945;
+        --r: 6px; --rs: 4px; --ri: 6px; --ox: 4px; --oy: 4px; --blur: 0px; --sc: #000; --ink: #1d2021;
+        --a1: #fb4934; --a2: #fabd2f; --a3: #b8bb26; --a4: #8ec07c; --a5: #fe8019; --a6: #d3869b;
+        --hot-bg: #fe8019; --hot-fg: #1d2021; --title-bg: #fabd2f; --title-fg: #1d2021; --tb-r: 50%; --tbsw: 2px solid #1d2021;
+        --app-bg: #282828; --btn: #3c3836; --sel: #fe8019; --sel-fg: #1d2021; --sel-soft: #fe801930;
+        --wall: linear-gradient(to bottom, transparent 0 54%, #fb4934 54% 60%, transparent 60% 63%, #fe8019 63% 69%,
+                  transparent 69% 72%, #fabd2f 72% 78%, transparent 78% 81%, #b8bb26 81% 86%, transparent 86% 89%, #8ec07c 89% 93%, transparent 93%),
+                radial-gradient(circle at 74% 62%, #fabd2f 0 160px, transparent 161px), #1d2021; }
+
+  /* ================= 3. Pastel candy dark ================= */
+  .d3 { --font: 'Nunito', system-ui, sans-serif;
+        --panel: #2a2440e6; --surface: #2a2440; --surface2: #362e52; --field: #1e1a2b;
+        --text: #f3eefc; --muted: #a49cbc; --stroke: transparent; --sw: 0px; --lsw: 1px; --line: #3a3256;
+        --r: 16px; --rs: 10px; --ri: 12px; --ox: 0px; --oy: 14px; --blur: 34px; --ink: #1e1a2b;
+        --a1: #f5a8c8; --a2: #a8d4f5; --a3: #b8f0c8; --a4: #f8e3a0; --a5: #cdb8f5; --a6: #f5c4a8;
+        --hot-bg: #f5a8c8; --hot-fg: #1e1a2b; --title-bg: #2a2440; --title-fg: #f3eefc; --tb-r: 50%; --tbsw: 0 solid transparent;
+        --app-bg: #241f37; --btn: #362e52; --sel: #cdb8f5; --sel-fg: #1e1a2b; --sel-soft: #cdb8f530;
+        --wall: radial-gradient(circle at 18% 30%, #f5a8c866, transparent 38%),
+                radial-gradient(circle at 82% 72%, #a8d4f566, transparent 42%),
+                radial-gradient(circle at 62% 12%, #b8f0c84d, transparent 32%),
+                radial-gradient(circle at 40% 95%, #f8e3a04d, transparent 30%), #1e1a2b; }
+  .d3 .elev { --sc: #00000073; }
+  .d3 .panel { top: 8px; left: 8px; right: 8px; border-radius: 14px; backdrop-filter: blur(12px); }
+  .d3 .launcher { top: 60px; }
+  .d3 .task.on { border-bottom-color: transparent; background: #f5a8c8; color: #1e1a2b; }
+  .d3 .title { border-bottom: 1px solid var(--line); }
+
+  /* ================= 4. Risograph duotone ================= */
+  .d4 { --font: 'Space Mono', ui-monospace, monospace;
+        --panel: #1a1a20; --surface: #1a1a20; --surface2: #24242c; --field: #14141a;
+        --text: #f0eef5; --muted: #8d8aa0; --stroke: #ff48b0; --sw: 2px; --lsw: 2px; --line: #34343f;
+        --r: 0px; --rs: 0px; --ri: 50%; --ox: 5px; --oy: 4px; --blur: 0px; --ink: #1a1a20;
+        --a1: #ff48b0; --a2: #3d6bff; --a3: #ff48b0; --a4: #3d6bff; --a5: #ff48b0; --a6: #3d6bff;
+        --hot-bg: #3d6bff; --hot-fg: #fff; --title-bg: #1a1a20; --title-fg: #ff48b0; --tb-r: 50%; --tbsw: 2px solid #ff48b0;
+        --app-bg: #1e1e25; --btn: #24242c; --sel: #3d6bff; --sel-fg: #fff; --sel-soft: #3d6bff33;
+        --wall: radial-gradient(circle at 72% 40%, #ff48b0 0 150px, transparent 151px),
+                radial-gradient(circle at 74.5% 44%, #3d6bff 0 150px, transparent 151px),
+                radial-gradient(#ff48b055 1.4px, transparent 1.7px) 0 0 / 12px 12px,
+                radial-gradient(#3d6bff44 1.4px, transparent 1.7px) 4px 5px / 12px 12px, #1a1a20; }
+  .d4 .elev { --sc: #3d6bff; }
+  .d4 .tile i { color: #fff; }
+  .d4 .tb b { background: transparent; }
+  .d4 .tb b.x { background: #ff48b0; }
+  .d4 .task.on { border-bottom-color: #3d6bff; }
+</style>
+</head>
+<body>
+
+<!-- the same desktop markup is repeated per theme; only the class changes -->
+<template id="desk">
+  <div class="desk">
+    <div class="panel">
+      <div class="launch">✦</div>
+      <div class="task on">Dolphin</div><div class="task">Firefox</div><div class="task">Konsole</div><div class="task">Spotify</div>
+      <div class="spacer"></div>
+      <div class="tray"><b style="--c:var(--a3)"></b><b style="--c:var(--a2)"></b><b style="--c:var(--a1)"></b></div>
+      <div class="clock">14:32</div>
+    </div>
+
+    <div class="launcher box elev sc1">
+      <div class="search">Type to search…</div>
+      <div class="lab">Favorites</div>
+      <div class="grid">
+        <div class="tile"><i style="--c:var(--a1)">F</i><span>Firefox</span></div>
+        <div class="tile hot"><i style="--c:var(--a4)">D</i><span>Dolphin</span></div>
+        <div class="tile"><i style="--c:var(--a3)">K</i><span>Konsole</span></div>
+        <div class="tile"><i style="--c:var(--a2)">S</i><span>Spotify</span></div>
+        <div class="tile"><i style="--c:var(--a5)">C</i><span>Code</span></div>
+        <div class="tile"><i style="--c:var(--a6)">G</i><span>GIMP</span></div>
+        <div class="tile"><i style="--c:var(--a2)">T</i><span>Telegram</span></div>
+        <div class="tile"><i style="--c:var(--a1)">⚙</i><span>Settings</span></div>
+      </div>
+      <div class="lab">Recent</div>
+      <div>
+        <div class="row"><i style="--c:var(--a3)"></i>invoice-nov.pdf<small>2m</small></div>
+        <div class="row"><i style="--c:var(--a4)"></i>theme-notes.md<small>1h</small></div>
+      </div>
+      <div class="lfoot"><div class="av"></div><span>yoav</span><div class="spacer"></div><div class="pw">⏾</div><div class="pw">↻</div><div class="pw">⏻</div></div>
+    </div>
+
+    <div class="win box elev sc2">
+      <div class="title"><div class="ico"></div><span>Documents — Dolphin</span>
+        <div class="tb"><b style="--c:var(--a2)"></b><b style="--c:var(--a3)"></b><b class="x" style="--c:var(--a1)"></b></div></div>
+      <div class="app">
+        <div class="toolbar"><span class="bz">‹</span><span class="bz">›</span><div class="crumb"><em>Home ›</em> Documents</div><span class="bz">☰</span></div>
+        <div class="wbody">
+          <div class="places"><div>Home</div><div>Desktop</div><div class="sel">Documents</div><div>Downloads</div><div>Music</div><div>Pictures</div><div>Trash</div></div>
+          <div class="files">
+            <div class="file"><div class="fold" style="--c:var(--a4)"></div>Work</div>
+            <div class="file sel"><div class="fold" style="--c:var(--a1)"></div>Theme</div>
+            <div class="file"><div class="fold" style="--c:var(--a3)"></div>Taxes</div>
+            <div class="file"><div class="fold" style="--c:var(--a2)"></div>Photos</div>
+            <div class="file"><div class="fold" style="--c:var(--a5)"></div>Projects</div>
+            <div class="file"><div class="fold" style="--c:var(--a6)"></div>Music</div>
+            <div class="file"><div class="fold" style="--c:var(--a4)"></div>Archive</div>
+            <div class="file"><div class="fold" style="--c:var(--a3)"></div>Scans</div>
+          </div>
+        </div>
+        <div class="status">8 folders · 212 GiB free<div class="spacer"></div><span class="bz">Cancel</span><span class="bz primary">Open</span></div>
+      </div>
+    </div>
+
+    <div class="notif box elev sc3">
+      <i></i>
+      <div><h4>Screenshot saved</h4><p>Saved to Pictures/Screenshots</p><span class="nb primary">Open</span><span class="nb">Copy</span></div>
+    </div>
+  </div>
+</template>
+
+<section class="theme d1">
+  <div class="info"><div><h2>1 · Neo-brutalist pop</h2><p>Cream 2px strokes, hard offset shadows in accent colours, square corners, a filled cyan titlebar. Stickers on a black notebook.</p></div>
+    <div class="sw"><i style="background:#15141a"></i><i style="background:#f4efe6"></i><i style="background:#ff5fa2"></i><i style="background:#ffe14d"></i><i style="background:#4ff0b8"></i><i style="background:#4dc9ff"></i></div></div>
+</section>
+
+<section class="theme d2">
+  <div class="info"><div><h2>2 · Gruvbox pop</h2><p>Gruvbox dark-hard base with boosted accents, chunky strokes and black offset shadows, a yellow titlebar. Warm retro print.</p></div>
+    <div class="sw"><i style="background:#1d2021"></i><i style="background:#ebdbb2"></i><i style="background:#fb4934"></i><i style="background:#fe8019"></i><i style="background:#fabd2f"></i><i style="background:#b8bb26"></i><i style="background:#8ec07c"></i></div></div>
+</section>
+
+<section class="theme d3">
+  <div class="info"><div><h2>3 · Pastel candy dark</h2><p>Deep plum, soft pastel fills, round 16px corners, no strokes, soft depth, floating panel. Bright but calm.</p></div>
+    <div class="sw"><i style="background:#1e1a2b"></i><i style="background:#f5a8c8"></i><i style="background:#a8d4f5"></i><i style="background:#b8f0c8"></i><i style="background:#f8e3a0"></i><i style="background:#cdb8f5"></i></div></div>
+</section>
+
+<section class="theme d4">
+  <div class="info"><div><h2>4 · Risograph duotone</h2><p>Two inks only: pink strokes, blue offset shadows like a misregistered print. Zero radius, mono type, round icons.</p></div>
+    <div class="sw"><i style="background:#1a1a20"></i><i style="background:#ff48b0"></i><i style="background:#3d6bff"></i><i style="background:#f0eef5"></i></div></div>
+</section>
+
+<script>
+  const tpl = document.getElementById('desk');
+  document.querySelectorAll('.theme').forEach(s => {
+    s.appendChild(tpl.content.cloneNode(true));
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.textContent = 'Panel, launcher, titlebar and notification are fully themeable. Inside the window: Breeze widget shapes with the theme colours, which is what users get without Kvantum.';
+    s.appendChild(cap);
+  });
+</script>
+</body>
+</html>

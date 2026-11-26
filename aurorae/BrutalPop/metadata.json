@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "yoav"
+            }
+        ],
+        "Category": "",
+        "EnabledByDefault": true,
+        "Id": "BrutalPop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Brutal Pop",
+        "Version": "0.1",
+        "Description": "Cyan titlebar, cream strokes, hard lemon shadow"
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "yoav"
+            }
+        ],
+        "Category": "",
+        "Description": "Neo-brutalist dark pop: cream strokes, hard offset shadows, loud accents. Looks best with a floating panel.",
+        "Id": "io.github.y0av.brutalpop.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Brutal Pop",
+        "Version": "0.1"
+    }
+}

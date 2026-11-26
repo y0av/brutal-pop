@@ -1,0 +1,31 @@
+# Brutal Pop: build notes
+
+## Status (2026-11-26)
+1. Colour scheme: done (`color-schemes/BrutalPop.colors`)
+2. Plasma style: done, applied on the dev machine (`tools/install.sh` rebuilds + reloads)
+3. Window decoration (Aurorae): done (`tools/build_aurorae.py`, installed by `tools/install.sh`)
+4. Global theme package: built + installed, not applied (`tools/build_global.py`). `tools/package.sh` writes store archives to `dist/`.
+
+## Decisions
+- Global theme layout script sets `panel.floating = true` (popups only float off a floating panel).
+  Docked panel stays the primary design target, since most users won't apply the theme's layout.
+  Store description: "Looks best with a floating panel".
+
+## Plasma style gotchas learned
+- Panel items (tasks, popup-open indicator in `tabbar.svg`) draw over the panel's full thickness,
+  so their location variants keep a transparent band over the panel border.
+- Tooltips/panels draw a separate `shadow` frame; if missing Plasma reuses the main frame
+  (box in a box). Ship an empty `shadow` frame.
+- 1px-tall rects leave seams at 150% scaling; the generator merges runs into larger rects.
+- Popups touching a screen edge or docked panel lose that side's border. Theme can't add a gap.
+
+## Unchecked live
+Calendar, system tray popups, pressed buttons, floating panel frame, titlebar button hover/pressed, maximized active titlebar.
+
+## Before publishing
+- Replace `contents/previews/*` (currently rendered from the mockup) with real screenshots of a clean desktop.
+- Upload order: colour scheme, Plasma style, window decoration, wallpaper, then global theme.
+- Then add their store IDs to the global theme's metadata.json as
+  `"X-KPackage-Dependencies": ["kns://<knsrc>/api.kde-look.org/<content id>", ...]` so installing the
+  global theme pulls the parts in. Test one install from the store end to end.
+- Wallpaper and previews need a license line in the store description (CC-BY-SA-4.0 set in wallpaper metadata).
