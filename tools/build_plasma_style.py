@@ -170,6 +170,10 @@ def build():
     # panel: lemon shadow
     svg = Svg()
     svg.frame("", bordered(2, 4), box_rule(2, 4, INK, CREAM, LEMON), pad(2, 4, 4, 2))
+    # Plasma uses the "thick" margins on normal-height panels. Without them it falls
+    # back to the small ones above and the clock/icons grow too big. Breeze uses 8
+    # all round; ours add the 6px stroke + shadow band on the shadow sides.
+    svg.frame("thick", bordered(2, 4), box_rule(2, 4, INK, CREAM, LEMON), (8, 8, 12, 12))
     svg.frame("shadow", (1, 1, 1, 1), lambda *a: None, (1, 1, 1, 1))
     svg.write(OUT / "widgets" / "panel-background.svg")
 
