@@ -122,13 +122,14 @@ def build_lnf():
     (LNF / "contents" / "defaults").write_text(DEFAULTS)
     shutil.copytree(ROOT / "src" / "splash", LNF / "contents" / "splash")
     (LNF / "contents" / "layouts" / "org.kde.plasma.desktop-layout.js").write_text(LAYOUT_JS)
-    # Placeholder previews rendered from the approved mockup. Replace with real
-    # screenshots of a clean desktop before publishing.
-    mock = (ROOT / "mockups" / "directions.html").read_text()
-    only_d1 = mock.replace("document.querySelectorAll('.theme')", "document.querySelectorAll('.theme.d1')") \
-                  .replace("<body>", "<body style='padding:0;margin:0'><style>.theme:not(.d1),.info,.cap{display:none!important}.theme{margin:0!important;max-width:none!important}.desk{border-radius:0!important;height:100vh!important}</style>")
-    render(only_d1, LNF / "contents" / "previews" / "fullscreenpreview.jpg", 1120, 630, suffix=".html")
-    render(only_d1, LNF / "contents" / "previews" / "preview.png", 1120, 630, suffix=".html")
+    # Previews: real screenshots from src/previews (16:9 centre crop of the Dolphin shot)
+    from PIL import Image
+    shot = Image.open(ROOT / "src" / "previews" / "dolphin.png").convert("RGB")
+    w, h = shot.size
+    ch = round(w * 9 / 16)
+    shot = shot.crop((0, 0, w, ch)) if ch <= h else shot
+    shot.resize((1920, 1080), Image.LANCZOS).save(LNF / "contents" / "previews" / "fullscreenpreview.jpg", quality=90)
+    shot.resize((600, 337), Image.LANCZOS).save(LNF / "contents" / "previews" / "preview.png")
     (LNF / "metadata.json").write_text(json.dumps({
         "KPackageStructure": "Plasma/LookAndFeel",
         "KPlugin": {
