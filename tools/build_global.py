@@ -103,14 +103,14 @@ name=brutalpop
 Image=BrutalPop
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=BrutalPop
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
 theme=__aurorae__svg__BrutalPop
 
 [ksplashrc][KSplash]
-Theme=org.kde.breeze.desktop
+Theme=io.github.y0av.brutalpop.desktop
 """
 
 
@@ -120,6 +120,7 @@ def build_lnf():
     (LNF / "contents" / "layouts").mkdir(parents=True)
     (LNF / "contents" / "previews").mkdir(parents=True)
     (LNF / "contents" / "defaults").write_text(DEFAULTS)
+    shutil.copytree(ROOT / "src" / "splash", LNF / "contents" / "splash")
     (LNF / "contents" / "layouts" / "org.kde.plasma.desktop-layout.js").write_text(LAYOUT_JS)
     # Placeholder previews rendered from the approved mockup. Replace with real
     # screenshots of a clean desktop before publishing.

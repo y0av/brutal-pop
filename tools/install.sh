@@ -23,3 +23,8 @@ python3 tools/build_global.py >/dev/null
 rm -rf "$HOME/.local/share/wallpapers/BrutalPop" && cp -r wallpaper/BrutalPop "$HOME/.local/share/wallpapers/"
 lnf="$HOME/.local/share/plasma/look-and-feel/io.github.y0av.brutalpop.desktop"
 rm -rf "$lnf" && mkdir -p "$(dirname "$lnf")" && cp -r look-and-feel/io.github.y0av.brutalpop.desktop "$lnf"
+
+# cursors (installed, applied only if already selected)
+python3 tools/build_cursors.py >/dev/null
+# the cursor settings page only scans ~/.icons on this system, not ~/.local/share/icons
+rm -rf "$HOME/.local/share/icons/BrutalPop" "$HOME/.icons/BrutalPop" && mkdir -p "$HOME/.icons" && cp -a cursors/BrutalPop "$HOME/.icons/"

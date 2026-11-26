@@ -14,11 +14,11 @@ name=brutalpop
 Image=BrutalPop
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=BrutalPop
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
 theme=__aurorae__svg__BrutalPop
 
 [ksplashrc][KSplash]
-Theme=org.kde.breeze.desktop
+Theme=io.github.y0av.brutalpop.desktop
