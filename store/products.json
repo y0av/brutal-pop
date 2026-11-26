@@ -1,0 +1,26 @@
+{
+  "common": "Brutal Pop is a neo-brutalist dark theme for Plasma 6: cream strokes, hard offset shadows and loud pink, lemon, mint and cyan accents on near-black.\n\nThe full set: Global Theme, Plasma Style, Colour Scheme, Window Decoration, Cursors, Folder Icons and Wallpaper. Install the Global Theme to get everything. Looks best with a floating panel.",
+  "products": {
+    "colors": {"title": "Brutal Pop Colors", "category": "Plasma Color Schemes", "license": "349",
+               "intro": "Colour scheme: near-black windows, cream text, pink selection, cyan hover.",
+               "file": "dist/BrutalPop.colors", "pictures": ["store/dolphin.jpg"]},
+    "style": {"title": "Brutal Pop Plasma Style", "category": "Plasma Themes", "license": "349",
+              "intro": "Plasma style for Plasma 6: panel, popups, launcher, notifications and tooltips with 2px cream strokes and hard accent shadows. Opaque, no blur.",
+              "file": "dist/BrutalPop-plasma-style.tar.gz", "pictures": ["store/desktop.jpg", "store/dolphin.jpg"]},
+    "decoration": {"title": "Brutal Pop Window Decoration", "category": "Plasma 6 Window Decorations", "license": "349",
+                   "intro": "Aurorae window decoration: cyan titlebar, square stroked buttons, hard lemon shadow.",
+                   "file": "dist/BrutalPop-window-decoration.tar.gz", "pictures": ["store/decoration.jpg"]},
+    "cursors": {"title": "Brutal Pop Cursors", "category": "Cursors", "license": "349",
+                "intro": "Cursor theme: cream cursors with an ink stroke and a hard pink shadow. Scalable SVG cursors for Wayland plus Xcursor files for X11 apps.",
+                "file": "dist/BrutalPop-cursors.tar.gz", "pictures": ["store/cursors.png"]},
+    "icons": {"title": "Brutal Pop Folders", "category": "Full Icon Themes", "license": "349",
+              "intro": "Folder icon set: flat accent folders with ink glyphs, plus a Brutal Pop launcher icon. Every other icon is inherited from Breeze Dark.",
+              "file": "dist/BrutalPop-folder-icons.tar.gz", "pictures": ["store/icons.png", "store/dolphin.jpg"]},
+    "wallpaper": {"title": "Brutal Pop Wallpaper", "category": "Wallpapers KDE Plasma", "license": "361",
+                  "intro": "Wallpaper: dot grid, pink and mint circles, lemon stripes. 3840x2160 and 1440x2960.",
+                  "file": "dist/BrutalPop-wallpaper.tar.gz", "pictures": ["store/wallpaper.jpg"]},
+    "global": {"title": "Brutal Pop", "category": "Global Themes (Plasma 6)", "license": "349",
+               "intro": "Global theme: applies the whole Brutal Pop set, including its own splash screen. The optional desktop layout adds one floating panel on top.",
+               "file": "dist/BrutalPop-global-theme.tar.gz", "pictures": ["store/dolphin.jpg", "store/desktop.jpg"]}
+  }
+}
