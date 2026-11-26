@@ -29,3 +29,8 @@ Calendar, system tray popups, pressed buttons, floating panel frame, titlebar bu
   `"X-KPackage-Dependencies": ["kns://<knsrc>/api.kde-look.org/<content id>", ...]` so installing the
   global theme pulls the parts in. Test one install from the store end to end.
 - Wallpaper and previews need a license line in the store description (CC-BY-SA-4.0 set in wallpaper metadata).
+
+## Add-ons (2026-11-26)
+- Splash screen (`src/splash/Splash.qml`), cursors (`tools/build_cursors.py`), folder icons (`tools/build_icons.py`): done, applied on the dev machine.
+- Kvantum (in-app widgets): skipped for v1. Users must install it themselves and the store/global theme can't pull it in. Revisit if users ask.
+- Cursor themes must live in ~/.icons here; the cursor settings page doesn't scan ~/.local/share/icons.
