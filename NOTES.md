@@ -34,3 +34,9 @@ Calendar, system tray popups, pressed buttons, floating panel frame, titlebar bu
 - Splash screen (`src/splash/Splash.qml`), cursors (`tools/build_cursors.py`), folder icons (`tools/build_icons.py`): done, applied on the dev machine.
 - Kvantum (in-app widgets): skipped for v1. Users must install it themselves and the store/global theme can't pull it in. Revisit if users ask.
 - Cursor themes must live in ~/.icons here; the cursor settings page doesn't scan ~/.local/share/icons.
+
+## Published (2026-11-26)
+- GitHub: https://github.com/y0av/brutal-pop (public)
+- KDE Store, all v0.1 under y0av: global theme 2382806; colors 2382800, plasma style 2382801, decoration 2382802, cursors 2382803, folder icons 2382804, wallpaper 2382805.
+- Global theme's X-KPackage-Dependencies point at the six IDs (STORE_DEPENDENCIES in tools/build_global.py). Updating a part: upload the new archive to that product's Files step; IDs stay.
+- store/products.json holds titles, categories, descriptions and screenshots used for the listings. Uploaded through Firefox Marionette.
