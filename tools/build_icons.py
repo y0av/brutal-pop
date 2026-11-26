@@ -82,6 +82,14 @@ def trash(full):
             + body + lid + lines + "</svg>")
 
 
+def launcher_icon():
+    """Four sticker blocks, as on the splash screen, each with a hard cream shadow."""
+    blocks = [(5, 5, PINK), (35, 5, LEMON), (5, 35, MINT), (35, 35, CYAN)]
+    shadows = "".join(f'<rect x="{x + 3}" y="{y + 3}" width="24" height="24" style="fill:{CREAM}"/>' for x, y, _ in blocks)
+    faces = "".join(f'<rect x="{x}" y="{y}" width="24" height="24" style="fill:{c};{S}"/>' for x, y, c in blocks)
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' + shadows + faces + "</svg>"
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -92,6 +100,9 @@ def build():
     (d / "folder-open.svg").write_text(folder(CYAN, open_=True))
     (d / "user-trash.svg").write_text(trash(False))
     (d / "user-trash-full.svg").write_text(trash(True))
+    # KDE's default launcher icon names; a distro logo the user picked is left alone
+    for n in ("start-here-kde", "start-here-kde-symbolic", "start-here-kde-plasma", "start-here-kde-plasma-symbolic"):
+        (d / f"{n}.svg").write_text(launcher_icon())
     (OUT / "index.theme").write_text(f"""[Icon Theme]
 Name=Brutal Pop Folders
 Comment=Flat accent folders with ink strokes; everything else from Breeze Dark
@@ -112,7 +123,7 @@ def preview():
     names = ["folder", "folder-documents", "folder-download", "folder-music", "folder-pictures",
              "folder-videos", "folder-desktop", "user-home", "folder-templates", "folder-publicshare",
              "folder-development", "folder-network", "folder-games", "folder-cloud", "folder-git",
-             "folder-favorites", "folder-locked", "folder-open", "user-trash", "user-trash-full"]
+             "folder-favorites", "folder-locked", "folder-open", "user-trash", "user-trash-full", "start-here-kde"]
     px, gap, cols = 96, 24, 10
     rows = -(-len(names) // cols)
     W, H = cols * (px + gap) + gap, rows * (px + gap) + gap
