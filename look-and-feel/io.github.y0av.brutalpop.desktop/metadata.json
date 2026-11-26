@@ -12,5 +12,13 @@
         "License": "GPL-3.0-or-later",
         "Name": "Brutal Pop",
         "Version": "0.1"
-    }
+    },
+    "X-KPackage-Dependencies": [
+        "kns://colorschemes.knsrc/api.kde-look.org/2382800",
+        "kns://plasma-themes.knsrc/api.kde-look.org/2382801",
+        "kns://aurorae.knsrc/api.kde-look.org/2382802",
+        "kns://xcursor.knsrc/api.kde-look.org/2382803",
+        "kns://icons.knsrc/api.kde-look.org/2382804",
+        "kns://wallpaper.knsrc/api.kde-look.org/2382805"
+    ]
 }

@@ -17,7 +17,7 @@ A neo-brutalist dark theme for KDE Plasma 6: cream strokes, hard offset shadows 
 | Folder icons | `icons/` | `~/.local/share/icons/` |
 | Wallpaper | `wallpaper/` | `~/.local/share/wallpapers/` |
 
-The easy way: System Settings → Global Theme → Get New → search "Brutal Pop".
+The easy way: System Settings → Global Theme → Get New → search "Brutal Pop". Installing the global theme from the store pulls in every other part.
 
 From source: `./tools/install.sh` builds and installs every part. `./tools/package.sh` writes the store archives to `dist/`.
 

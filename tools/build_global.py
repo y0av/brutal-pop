@@ -114,6 +114,16 @@ Theme=io.github.y0av.brutalpop.desktop
 """
 
 
+STORE_DEPENDENCIES = [
+    ("colorschemes.knsrc", 2382800),
+    ("plasma-themes.knsrc", 2382801),
+    ("aurorae.knsrc", 2382802),
+    ("xcursor.knsrc", 2382803),
+    ("icons.knsrc", 2382804),
+    ("wallpaper.knsrc", 2382805),
+]
+
+
 def build_lnf():
     if LNF.exists():
         shutil.rmtree(LNF)
@@ -141,6 +151,8 @@ def build_lnf():
             "Name": "Brutal Pop",
             "Version": "0.1",
         },
+        # KDE Store products this theme pulls in when installed from "Get New Global Themes"
+        "X-KPackage-Dependencies": [f"kns://{knsrc}/api.kde-look.org/{pid}" for knsrc, pid in STORE_DEPENDENCIES],
     }, indent=4) + "\n")
 
 
